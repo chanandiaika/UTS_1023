@@ -1,0 +1,26 @@
+### Registrasi Perangkat (Success)
+POST http://127.0.0.1:5000/api/v1/devices
+Content-Type: application/json
+
+{
+  "device_code": "IOT-CAM-001",
+  "name": "CCTV Lobby",
+  "ip_address": "192.168.1.50",
+  "status": "active",
+  "risk_level": "medium",
+  "location_id": 1,
+  "device_type_id": 1
+}
+
+
+
+### Kirim Telemetri Anomali (Memicu Alert)
+POST http://127.0.0.1:5000/api/v1/devices/1/telemetry
+Content-Type: application/json
+
+{
+  "temperature_c": 78.5,
+  "cpu_usage": 95,
+  "memory_usage": 91,
+  "connection_status": "online"
+}
